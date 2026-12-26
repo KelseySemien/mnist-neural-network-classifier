@@ -101,3 +101,12 @@ Experiment with different architectural choices
 
 🤝 Contributing
 This is a completed coursework project and is not open for contributions. However, feel free to fork and experiment!
+
+## Limitations
+
+- **Accuracy is measured on the test set only.** There is no validation split. The experiment scripts report test accuracy for every setting, so choosing a "best" batch size, width or learning rate from those numbers uses the test set for selection. The reported accuracy is therefore slightly optimistic.
+- **Single runs, no seeds.** Each configuration is trained once with unseeded initialization and shuffling. Differences between settings of a few tenths of a percent, which is most of what the experiments show, are likely within run-to-run variation.
+- **The results table is approximate.** "~97-98%" is a range, not a recorded measurement. The scripts print their results but nothing saves them, so the numbers in the screenshots are the only record.
+- **Fixed budget.** Every experiment trains for 10 epochs, which favors settings that converge quickly (for example large learning rates) over ones that would win with longer training.
+- **Weights start from a standard deviation of 1.** The `truncated_normal` initialization is not scaled to layer size, and plain gradient descent with learning rates up to 1.0 is used. The findings describe this setup, not fully-tuned networks.
+- **Only fully connected networks.** No convolutional model is compared; ~97-98% is typical for this architecture and well short of what small CNNs reach on MNIST.
