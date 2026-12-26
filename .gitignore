@@ -21,4 +21,6 @@ Thumbs.db
 # Large data files (optional - you can include these if you want)
 # *.h5
 # *.ckpt
-# *.pb
+# *.pb._*
+.env
+node_modules/
